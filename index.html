@@ -1,248 +1,181 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>今年が終わるまで - 新年カウントダウン</title>
-<style>
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2028年まであと…</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-body {
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", sans-serif;
-background: linear-gradient(135deg, #090d16, #172033, #271f54);
-color: #f8fafc;
-min-height: 100vh;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-padding: 16px;
-overflow-x: hidden;
-}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
 
-h1 {
-font-size: clamp(1.3rem, 3.5vw, 2rem);
-font-weight: 700;
-letter-spacing: 0.1em;
-color: #f8fafc;
-margin-bottom: 6px;
-}
+    .label {
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      text-align: center;
+    }
 
-.subtitle {
-font-size: 0.95rem;
-color: #94a3b8;
-margin-bottom: 24px;
-}
+    .title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 32px;
+      text-align: center;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-/* 横長のメインボード */
-.board {
-display: flex;
-flex-direction: row;
-align-items: center;
-justify-content: center;
-gap: clamp(6px, 2vw, 18px);
-background: rgba(255, 255, 255, 0.06);
-border: 1px solid rgba(255, 255, 255, 0.14);
-border-radius: 20px;
-padding: clamp(14px, 3vw, 28px) clamp(16px, 4vw, 36px);
-box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-backdrop-filter: blur(10px);
-max-width: 100%;
-}
+    .countdown-wrap {
+      width: 100%;
+      max-width: 720px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
 
-.unit {
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: 8px;
-}
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      min-width: max-content;
+      margin: 0 auto;
+    }
 
-.digits {
-display: flex;
-gap: 4px;
-}
+    .box {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 16px 14px;
+      min-width: 76px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
 
-/* 1桁ごとの上下スライド枠 */
-.reel {
-position: relative;
-width: clamp(28px, 6.5vw, 62px);
-height: clamp(44px, 9.5vw, 90px);
-background: rgba(15, 23, 42, 0.85);
-border: 1px solid rgba(255, 255, 255, 0.12);
-border-radius: 10px;
-overflow: hidden;
-box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
-}
+    .num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: #ffffff;
+    }
 
-/* 0〜9が縦に並ぶ帯 */
-.strip {
-position: absolute;
-top: 0;
-left: 0;
-width: 100%;
-transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
+    .unit {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+    }
 
-.strip span {
-display: flex;
-align-items: center;
-justify-content: center;
-width: 100%;
-height: clamp(44px, 9.5vw, 90px);
-font-size: clamp(1.8rem, 6vw, 4.2rem);
-font-weight: 700;
-color: #fbbf24;
-font-variant-numeric: tabular-nums;
-line-height: 1;
-}
+    .message {
+      margin-top: 28px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fde047;
+      text-align: center;
+      min-height: 1.6em;
+    }
 
-.colon {
-font-size: clamp(1.6rem, 5vw, 3.6rem);
-font-weight: 700;
-color: #64748b;
-padding-bottom: 24px;
-user-select: none;
-}
+    .marquee {
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+      margin-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 12px;
+    }
 
-.label {
-font-size: clamp(0.65rem, 1.8vw, 0.85rem);
-color: #94a3b8;
-letter-spacing: 0.12em;
-}
+    .marquee-text {
+      display: inline-block;
+      white-space: nowrap;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      animation: slide 12s linear infinite;
+    }
 
-.celebration {
-display: none;
-font-size: clamp(1.6rem, 5vw, 3rem);
-font-weight: 700;
-color: #fbbf24;
-text-align: center;
-margin-top: 12px;
-animation: pop 0.7s ease-out;
-}
-
-@keyframes pop {
-0% { transform: scale(0.85); opacity: 0; }
-100% { transform: scale(1); opacity: 1; }
-}
-</style>
+    @keyframes slide {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+  </style>
 </head>
 <body>
+  <div class="label">2027年が終わるまで</div>
+  <h1 class="title">2028年カウントダウン</h1>
 
-<h1 id="title">今年が終わるまで</h1>
-<p class="subtitle" id="target-label"></p>
+  <div class="countdown-wrap">
+    <div class="countdown">
+      <div class="box">
+        <div class="num" id="days">000</div>
+        <div class="unit">日</div>
+      </div>
+      <div class="box">
+        <div class="num" id="hours">00</div>
+        <div class="unit">時間</div>
+      </div>
+      <div class="box">
+        <div class="num" id="minutes">00</div>
+        <div class="unit">分</div>
+      </div>
+      <div class="box">
+        <div class="num" id="seconds">00</div>
+        <div class="unit">秒</div>
+      </div>
+    </div>
+  </div>
 
-<div class="board" id="board">
-<div class="unit">
-<div class="digits">
-<div class="reel" id="d0"></div>
-<div class="reel" id="d1"></div>
-<div class="reel" id="d2"></div>
-</div>
-<span class="label">日</span>
-</div>
+  <div class="message" id="message"></div>
 
-<span class="colon">:</span>
+  <div class="marquee">
+    <div class="marquee-text">2028年1月1日 00:00（日本時間）までカウントダウン中！</div>
+  </div>
 
-<div class="unit">
-<div class="digits">
-<div class="reel" id="h0"></div>
-<div class="reel" id="h1"></div>
-</div>
-<span class="label">時間</span>
-</div>
+  <script>
+    const target = new Date("2028-01-01T00:00:00+09:00").getTime();
 
-<span class="colon">:</span>
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = target - now;
 
-<div class="unit">
-<div class="digits">
-<div class="reel" id="m0"></div>
-<div class="reel" id="m1"></div>
-</div>
-<span class="label">分</span>
-</div>
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.getElementById("message").textContent = "あけましておめでとうございます！2028年！";
+        return;
+      }
 
-<span class="colon">:</span>
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-<div class="unit">
-<div class="digits">
-<div class="reel" id="s0"></div>
-<div class="reel" id="s1"></div>
-</div>
-<span class="label">秒</span>
-</div>
-</div>
+      document.getElementById("days").textContent = String(days);
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
 
-<div class="celebration" id="celebration"></div>
-
-<script>
-// 各桁のリールに 0〜9 の数字を並べる
-const reelIds = ['d0', 'd1', 'd2', 'h0', 'h1', 'm0', 'm1', 's0', 's1'];
-const strips = {};
-
-reelIds.forEach(function(id) {
-const reel = document.getElementById(id);
-const strip = document.createElement('div');
-strip.className = 'strip';
-for (let i = 0; i <= 9; i++) {
-const num = document.createElement('span');
-num.textContent = i;
-strip.appendChild(num);
-}
-reel.appendChild(strip);
-strips[id] = strip;
-});
-
-function setDigit(id, value) {
-strips[id].style.transform = 'translateY(-' + (value * 10) + '%)';
-}
-
-// 次の新年を計算
-const nowInit = new Date();
-const nextYear = nowInit.getFullYear() + 1;
-const newYearTime = new Date(nextYear, 0, 1, 0, 0, 0).getTime();
-
-document.getElementById('target-label').textContent =
-nextYear + '年1月1日 00:00:00 まで';
-
-let timer = null;
-
-function updateCountdown() {
-const diff = newYearTime - Date.now();
-
-if (diff <= 0) {
-if (timer) clearInterval(timer);
-document.getElementById('title').style.display = 'none';
-document.getElementById('target-label').style.display = 'none';
-document.getElementById('board').style.display = 'none';
-const cel = document.getElementById('celebration');
-cel.style.display = 'block';
-cel.textContent = '🎉 あけましておめでとう！ ' + nextYear + '年 🎉';
-return;
-}
-
-const days = String(Math.floor(diff / 86400000)).padStart(3, '0');
-const hours = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
-const minutes = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
-const seconds = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
-
-setDigit('d0', Number(days[0]));
-setDigit('d1', Number(days[1]));
-setDigit('d2', Number(days[2]));
-setDigit('h0', Number(hours[0]));
-setDigit('h1', Number(hours[1]));
-setDigit('m0', Number(minutes[0]));
-setDigit('m1', Number(minutes[1]));
-setDigit('s0', Number(seconds[0]));
-setDigit('s1', Number(seconds[1]));
-}
-
-updateCountdown();
-timer = setInterval(updateCountdown, 1000);
-</script>
-
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
 </body>
 </html>
